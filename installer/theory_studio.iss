@@ -1,11 +1,11 @@
 [Setup]
 AppName=Theory Studio
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=Pedro
 DefaultDirName={localappdata}\Programs\TheoryStudio
 DefaultGroupName=Theory Studio
 OutputDir=..\dist
-OutputBaseFilename=TheoryStudio-Setup-1.0.0
+OutputBaseFilename=TheoryStudio-Setup-1.0.1
 Compression=lzma2
 SolidCompression=yes
 PrivilegesRequired=lowest

@@ -7,6 +7,16 @@ datas = [
 ]
 binaries = []
 hiddenimports = [
+    "theory_studio",
+    "theory_studio.__main__",
+    "theory_studio.server",
+    "theory_studio.config",
+    "theory_studio.script_gen",
+    "theory_studio.tts_engine",
+    "theory_studio.media_gatherer",
+    "theory_studio.picture_styles",
+    "theory_studio.thumbnail_maker",
+    "theory_studio.video_renderer",
     "uvicorn.logging",
     "uvicorn.loops",
     "uvicorn.loops.auto",
@@ -32,7 +42,7 @@ for pkg in ("kokoro_onnx", "espeakng_loader", "phonemizer", "language_tags"):
         pass
 
 a = Analysis(
-    ["../theory_studio/__main__.py"],
+    ["launcher.py"],
     pathex=[".."],
     binaries=binaries,
     datas=datas,
