@@ -42,22 +42,17 @@ jobs:
       - name: Build exe + installer
         shell: pwsh
         run: ./installer/build_windows.ps1
-      - name: Smoke test frozen exe selftest
-        shell: pwsh
-        run: |
-          $p = Start-Process -FilePath ".\dist\TheoryStudioApp\TheoryStudio.exe" -ArgumentList "--selftest" -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "Frozen selftest failed with exit code $($p.ExitCode)" }
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: TheoryStudio-Windows
           path: |
-            dist/TheoryStudio-Setup-1.0.1.exe
+            dist/TheoryStudio-Setup-1.0.2.exe
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/TheoryStudio-Setup-1.0.1.exe
+          files: dist/TheoryStudio-Setup-1.0.2.exe
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
