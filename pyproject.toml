@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "theory-studio"
+version = "1.0.0"
+description = "Faceless movie & comics theory video essay studio in The Twisted Takes style"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+    "pillow>=10.3.0",
+    "numpy>=1.26.0",
+    "soundfile>=0.12.1",
+    "requests>=2.31.0",
+    "pydantic>=2.7.0",
+    "kokoro-onnx>=0.4.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+desktop = ["pywebview>=5.1"]
+fallback = ["edge-tts>=6.1.12"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+theory-studio = "theory_studio.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["theory_studio*"]
+
+[tool.setuptools.package-data]
+theory_studio = ["assets/fonts/*", "assets/music/*", "web/*"]

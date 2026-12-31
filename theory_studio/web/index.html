@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theory Studio — Movie & Comics Video Essay Maker</title>
+<style>
+  :root {
+    --bg: #090b0f; --panel: #11151d; --panel2: #171c27; --border: #252c3b;
+    --gold: #e2b44f; --gold-bright: #f3d27a; --crimson: #dc3b2d; --teal: #36d1b7;
+    --text: #eef1f7; --muted: #8f9bb3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at 12% 10%, #102424 0%, var(--bg) 42%); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--border); background: rgba(9,11,15,0.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--gold-bright), #a6741e); color: #090b0f; font-weight: 900; display: grid; place-items: center; font-size: 18px; }
+  .brand h1 { font-size: 18px; letter-spacing: 2px; color: var(--gold-bright); font-weight: 700; }
+  .brand small { color: var(--muted); font-size: 11px; display: block; }
+  .top-badges { display: flex; align-items: center; gap: 10px; }
+  .pill { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--border); color: var(--muted); }
+  .pill.ok { border-color: rgba(54,209,183,0.4); color: var(--teal); }
+  .pill.warn { border-color: rgba(226,180,79,0.5); color: var(--gold-bright); }
+  .layout { display: grid; grid-template-columns: 230px 1fr; flex: 1; }
+  nav { border-right: 1px solid var(--border); padding: 18px 12px; background: rgba(13,16,23,0.85); display: flex; flex-direction: column; gap: 6px; }
+  .nav-btn { text-align: left; background: transparent; border: 1px solid transparent; color: var(--muted); padding: 11px 14px; border-radius: 10px; cursor: pointer; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .nav-btn:hover { background: var(--panel2); color: var(--text); }
+  .nav-btn.active { background: linear-gradient(90deg, rgba(226,180,79,0.16), rgba(226,180,79,0.04)); border-color: rgba(226,180,79,0.45); color: var(--gold-bright); }
+  .step-num { width: 22px; height: 22px; border-radius: 6px; font-size: 11px; display: grid; place-items: center; background: var(--panel2); color: var(--gold); }
+  main { padding: 24px 28px; max-width: 1180px; width: 100%; }
+  .tab { display: none; } .tab.active { display: block; }
+  h2 { font-size: 22px; color: var(--gold-bright); margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+  .card h3 { font-size: 13.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gold); margin-bottom: 12px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  input, select, textarea { width: 100%; background: #0c0f16; border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+  .btn { background: linear-gradient(135deg, var(--gold-bright), #c8912e); color: #090b0f; border: none; padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
+  .btn.small { padding: 7px 12px; font-size: 12.5px; }
+  .topic-chip { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer; }
+  .topic-chip:hover { border-color: var(--gold); }
+  .topic-chip strong { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 4px; }
+  .topic-chip span { font-size: 12px; color: var(--muted); }
+  .progress-wrap { background: #0b0e14; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 12px; display: none; }
+  .progress-wrap.show { display: block; }
+  .bar-bg { height: 10px; background: #1a2130; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--teal)); transition: width 0.25s; }
+  .style-card { background: #0d1018; border: 1px solid var(--border); border-radius: 10px; padding: 11px; cursor: pointer; }
+  .style-card.selected, .style-card:hover { border-color: var(--gold); background: rgba(226,180,79,0.08); }
+  .style-card strong { font-size: 13px; color: var(--gold-bright); display: block; margin-bottom: 3px; }
+  .style-card small { font-size: 11.5px; color: var(--muted); line-height: 1.35; display: block; }
+  .preview-box { width: 100%; aspect-ratio: 16/9; background: #05070a; border: 1px solid var(--border); border-radius: 10px; display: grid; place-items: center; overflow: hidden; color: var(--muted); }
+  .preview-box img, .preview-box video { width: 100%; height: 100%; object-fit: contain; }
+  .chapter-box { background: #0c0f16; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+  .media-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: #0c0f16; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; font-size: 13px; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(226,180,79,0.16); color: var(--gold-bright); }
+  .tag.red { background: rgba(220,59,45,0.2); color: #ff8075; }
+  .tag.teal { background: rgba(54,209,183,0.18); color: var(--teal); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark">TS</div><div><h1>THEORY STUDIO</h1><small>Faceless Movie &amp; Comics Video Essay Maker · 100% Free &amp; Local</small></div></div>
+  <div class="top-badges"><span id="kokoroBadge" class="pill warn">Kokoro-82M: Checking...</span><span id="geminiBadge" class="pill">Gemini Free Tier</span><button class="btn secondary small" onclick="switchTab('settings')">Settings</button></div>
+</header>
+<div class="layout">
+  <nav>
+    <button class="nav-btn active" data-tab="script" onclick="switchTab('script')"><span class="step-num">1</span>Topic &amp; Script</button>
+    <button class="nav-btn" data-tab="voice" onclick="switchTab('voice')"><span class="step-num">2</span>Realistic Voice</button>
+    <button class="nav-btn" data-tab="media" onclick="switchTab('media')"><span class="step-num">3</span>Footage &amp; Pics</button>
+    <button class="nav-btn" data-tab="styles" onclick="switchTab('styles')"><span class="step-num">4</span>Picture Styles</button>
+    <button class="nav-btn" data-tab="render" onclick="switchTab('render')"><span class="step-num">5</span>Music &amp; Render</button>
+    <button class="nav-btn" data-tab="thumb" onclick="switchTab('thumb')"><span class="step-num">6</span>Thumbnail</button>
+    <button class="nav-btn" data-tab="export" onclick="switchTab('export')"><span class="step-num">7</span>Export Package</button>
+  </nav>
+  <main>
+    <section id="tab-script" class="tab active">
+      <h2>1. Topic &amp; Twisted Takes Script</h2>
+      <p class="sub">Enter any movie or comics theory idea, or click Suggest Hot Topics. Uses your free-tier Gemini key (or works offline).</p>
+      <div class="card">
+        <div class="grid2">
+          <div><label>Theory Topic</label><input id="topicInput" value="Why Superman's First Enemies Were Machines, Not Men"></div>
+          <div><label>Target Length (1.0x Natural Speed)</label><select id="lengthSelect"><option value="1.5">Short Demo (~1.5 min, 2 chapters)</option><option value="3.0" selected>Standard Mini-Essay (~3 min, 3 chapters)</option><option value="6.0">Full Deep Dive (~6-8 min, 5 chapters)</option></select></div>
+        </div>
+        <div class="row" style="margin-top:14px;"><button class="btn" onclick="genScript()">Generate Script &amp; Chapters</button><button class="btn secondary" onclick="suggestTopics()">Suggest Hot Topics</button></div>
+        <div id="topicsGrid" class="grid2" style="margin-top:14px;"></div>
+      </div>
+      <div id="scriptEditorCard" class="card" style="display:none;">
+        <h3>Editable Script &amp; Kinetic Key Words</h3>
+        <label>Video Title</label><input id="scriptTitle" style="margin-bottom:12px;">
+        <label>Cold Open Hook (0:00)</label><textarea id="coldOpenText" style="margin-bottom:12px;"></textarea>
+        <div id="chaptersContainer"></div>
+        <div class="row" style="margin-top:12px;"><button class="btn" onclick="saveScriptEdits()">Save Edits &amp; Continue to Voice →</button></div>
+      </div>
+    </section>
+    <section id="tab-voice" class="tab">
+      <h2>2. Realistic Offline Voiceover (1.0x Speed)</h2>
+      <p class="sub">Powered by Kokoro-82M (Apache-2.0, fast CPU realistic voice) &amp; Chatterbox Studio (MIT). Downloads once, 100% offline after.</p>
+      <div class="card">
+        <h3>Voice Model &amp; Narrator</h3>
+        <div class="grid2">
+          <div><label>Select Voice</label><select id="voiceSelect"></select></div>
+          <div style="display:flex;align-items:flex-end;gap:10px;"><button class="btn secondary" onclick="downloadKokoro()">Download Kokoro-82M (115 MB)</button><button class="btn secondary" onclick="previewVoice()">Preview Voice</button></div>
+        </div>
+        <audio id="previewAudio" controls style="width:100%;margin-top:14px;display:none;"></audio>
+        <div class="row" style="margin-top:14px;"><button class="btn" onclick="generateVoiceover()">Generate Full Voiceover</button></div>
+        <div id="voiceProgress" class="progress-wrap"><div id="voiceProgressMsg">Preparing...</div><div class="bar-bg"><div id="voiceProgressBar" class="bar-fill"></div></div></div>
+      </div>
+    </section>
+    <section id="tab-media" class="tab">
+      <h2>3. Footage &amp; Golden Age Comics</h2>
+      <p class="sub">Auto-gather free public-domain films &amp; comics from Internet Archive, or add your own clips/trailers (kept short under voice).</p>
+      <div class="card">
+        <h3>One-Click Public Domain Search (Internet Archive)</h3>
+        <div class="row" style="margin-bottom:10px;"><button class="btn secondary small" onclick="searchPreset('fleischer_superman')">1940s Fleischer Superman</button><button class="btn secondary small" onclick="searchPreset('classic_scifi_noir')">Classic Sci-Fi &amp; Noir</button><button class="btn secondary small" onclick="searchPreset('golden_age_comics')">Golden Age Comics</button></div>
+        <div class="row"><input id="iaQuery" placeholder="Search Internet Archive..." style="flex:1;"><select id="iaType" style="width:150px;"><option value="movies">Films / Cartoons</option><option value="texts">Comics / Stills</option></select><button class="btn" onclick="searchIA()">Search</button></div>
+        <div id="iaResults" class="grid2" style="margin-top:12px;"></div>
+        <div id="mediaProgress" class="progress-wrap"><div id="mediaProgressMsg">Downloading...</div><div class="bar-bg"><div id="mediaProgressBar" class="bar-fill"></div></div></div>
+      </div>
+      <div class="card">
+        <h3>Add Your Own Clips, Trailers, or Comic Images</h3>
+        <div class="row"><input type="file" id="uploadFile" accept="video/*,image/*" style="flex:1;"><label style="display:flex;align-items:center;gap:6px;margin:0;text-transform:none;"><input type="checkbox" id="isTrailer" style="width:auto;"> Trailer clip (keep cuts 3-4s under voice)</label><button class="btn" onclick="uploadMedia()">Add to Project</button></div>
+        <div id="mediaList" style="margin-top:14px;"></div>
+      </div>
+    </section>
+    <section id="tab-styles" class="tab">
+      <h2>4. One-Click Picture Styles (Twisted Takes Templates)</h2>
+      <p class="sub">Pick any comic panel or still, choose a Twisted Takes Picture Style, preview it instantly, and place it into a chapter.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3>Choose Image &amp; Style</h3>
+          <label>Select Image From Project</label><select id="psImageSelect" style="margin-bottom:10px;"></select>
+          <label>Caption / Label (e.g. TWO-STAGE TRAP)</label><input id="psCaption" placeholder="TWO-STAGE TRAP" style="margin-bottom:10px;">
+          <label>Place In Section</label><select id="psSection" style="margin-bottom:12px;"><option value="0">Cold Open</option><option value="1" selected>Chapter 01</option><option value="2">Chapter 02</option><option value="3">Chapter 03</option></select>
+          <label>Pick a Picture Style</label><div id="psGrid" class="grid2" style="margin-bottom:12px;"></div>
+          <div class="row"><button class="btn secondary" onclick="previewPictureStyle()">Preview Style</button><button class="btn" onclick="addPictureStyle()">Add to Video Timeline</button></div>
+        </div>
+        <div class="card"><h3>Instant 1080p Style Preview</h3><div id="psPreviewBox" class="preview-box">Upload or download an image, then click Preview Style</div><h3 style="margin-top:16px;">Scheduled Picture Inserts</h3><div id="psList"></div></div>
+      </div>
+    </section>
+    <section id="tab-render" class="tab">
+      <h2>5. Dark Ambient Music &amp; Auto-Edit Render</h2>
+      <p class="sub">Automatically ducks music -15 dB under voice, masters to -16 LUFS, adds chapter cards, gold/red/teal pop-ups, grade &amp; grain at 1080p 1.0x speed.</p>
+      <div class="card">
+        <div class="grid2">
+          <div><label>Bundled Dark Ambient Track (CC0 / CC-BY)</label><select id="musicSelect"></select></div>
+          <div style="display:flex;align-items:center;padding-top:18px;"><label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:14px;color:var(--text);"><input type="checkbox" id="burnCaptions" style="width:auto;"> Burn in full bottom captions (OFF by default)</label></div>
+        </div>
+        <div class="row" style="margin-top:18px;"><button class="btn" onclick="startRender()">Render 1080p Video (1.0x Speed)</button></div>
+        <div id="renderProgress" class="progress-wrap"><div id="renderProgressMsg">Rendering...</div><div class="bar-bg"><div id="renderProgressBar" class="bar-fill"></div></div></div>
+      </div>
+    </section>
+    <section id="tab-thumb" class="tab">
+      <h2>6. Twisted Takes Thumbnail Studio (1280×720)</h2>
+      <p class="sub">Pure black backdrop + emerald rim glow + hero portrait + serif italic word + massive bold sans word + curved white arrow.</p>
+      <div class="grid2">
+        <div class="card">
+          <label>Hero Image (From Project)</label><select id="thumbHero" style="margin-bottom:10px;"></select>
+          <label>Top Serif Italic Word</label><input id="thumbTop" value="won't" style="margin-bottom:10px;">
+          <label>Bottom Massive Bold Word</label><input id="thumbBot" value="KNEEL." style="margin-bottom:10px;">
+          <label style="display:flex;align-items:center;gap:8px;text-transform:none;margin-bottom:14px;"><input type="checkbox" id="thumbArrow" checked style="width:auto;"> Show curved white pointer arrow</label>
+          <button class="btn" onclick="makeThumbnail()">Generate 1280×720 Thumbnail</button>
+        </div>
+        <div class="card"><h3>Thumbnail Preview</h3><div id="thumbPreview" class="preview-box">Click Generate Thumbnail</div></div>
+      </div>
+    </section>
+    <section id="tab-export" class="tab">
+      <h2>7. Export Package (Ready for YouTube · No AI Labels)</h2>
+      <p class="sub">Your rendered 1080p MP4, chapter timestamps, tags, and public-domain credits.</p>
+      <div class="card">
+        <div id="exportVideoBox" class="preview-box" style="margin-bottom:16px;">Render your video in Step 5 to preview it here.</div>
+        <div class="grid2">
+          <div><label>Title</label><input id="expTitle" readonly style="margin-bottom:10px;"><label>Tags</label><input id="expTags" readonly></div>
+          <div><label>Description, Chapter Timestamps &amp; Credits</label><textarea id="expDesc" readonly style="min-height:140px;"></textarea></div>
+        </div>
+      </div>
+    </section>
+    <section id="tab-settings" class="tab">
+      <h2>Settings (Free-Tier Only)</h2>
+      <p class="sub">Theory Studio runs 100% free. Add your personal free-tier Gemini API key for AI script &amp; topic generation.</p>
+      <div class="card">
+        <label>Gemini API Key (Free Tier — Never Enables Billing)</label><input id="setGeminiKey" type="password" placeholder="AIza..." style="margin-bottom:12px;">
+        <label>Channel Name (Shown on End Screen)</label><input id="setChannel" value="THEORY STUDIO" style="margin-bottom:14px;">
+        <button class="btn" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+let APP = {}, SCRIPT = null, SELECTED_STYLE = "framed_crimson";
+function switchTab(id) {
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
+  document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.remove("active"); });
+  document.getElementById("tab-" + id).classList.add("active");
+  var btn = document.querySelector(".nav-btn[data-tab=\"" + id + "\"]");
+  if (btn) btn.classList.add("active");
+}
+async function api(path, opts) {
+  var r = await fetch(path, opts || {});
+  if (!r.ok) { var t = await r.text(); alert("Error: " + t); throw new Error(t); }
+  return r.json();
+}
+async function pollJob(jobId, wrapId, msgId, barId, onDone) {
+  document.getElementById(wrapId).classList.add("show");
+  while (true) {
+    var j = await api("/api/jobs/" + jobId);
+    document.getElementById(msgId).textContent = j.message || j.status;
+    document.getElementById(barId).style.width = (j.progress || 0) + "%";
+    if (j.status === "done") { if (onDone) onDone(j.result); return j.result; }
+    if (j.status === "error") { document.getElementById(msgId).textContent = "Error: " + j.error; alert("Failed: " + j.error); return null; }
+    await new Promise(function(res){ setTimeout(res, 600); });
+  }
+}
+async function loadStatus() {
+  APP = await api("/api/status");
+  var kb = document.getElementById("kokoroBadge");
+  kb.textContent = APP.kokoro_ready ? "Kokoro-82M: Ready (Offline)" : "Kokoro-82M: Click to Download";
+  kb.className = "pill " + (APP.kokoro_ready ? "ok" : "warn");
+  var gb = document.getElementById("geminiBadge");
+  gb.textContent = APP.has_gemini_key ? "Gemini Key: Saved" : "Gemini Key: Offline Mode";
+  gb.className = "pill " + (APP.has_gemini_key ? "ok" : "");
+  document.getElementById("setChannel").value = APP.channel_name || "THEORY STUDIO";
+  document.getElementById("voiceSelect").innerHTML = APP.voices.map(function(v){ return "<option value=\"" + v.id + "\">" + v.name + "</option>"; }).join("");
+  document.getElementById("musicSelect").innerHTML = APP.music.map(function(m){ return "<option value=\"" + m.id + "\">" + m.title + " (" + m.license + ")</option>"; }).join("");
+  document.getElementById("psGrid").innerHTML = APP.picture_styles.map(function(s){ return "<div class=\"style-card " + (s.id === SELECTED_STYLE ? "selected" : "") + "\" onclick=\"selectStyle('" + s.id + "', this)\"><strong>" + s.name + "</strong><small>" + s.desc + "</small></div>"; }).join("");
+  refreshMediaUI(APP.state.media_items || []);
+  refreshInsertsUI(APP.state.picture_inserts || []);
+}
+function selectStyle(id, el) { SELECTED_STYLE = id; document.querySelectorAll(".style-card").forEach(function(c){ c.classList.remove("selected"); }); el.classList.add("selected"); }
+async function suggestTopics() {
+  var res = await api("/api/topics/suggest", { method: "POST" });
+  document.getElementById("topicsGrid").innerHTML = res.topics.map(function(t, i){ return "<div class=\"topic-chip\" onclick=\"pickTopic(" + i + ")\"><strong>" + t.title + "</strong><span>" + t.hook + "</span></div>"; }).join("");
+  window._topics = res.topics;
+}
+function pickTopic(i) { document.getElementById("topicInput").value = window._topics[i].title; }
+async function genScript() {
+  var res = await api("/api/script/generate", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ topic: document.getElementById("topicInput").value, target_minutes: parseFloat(document.getElementById("lengthSelect").value) }) });
+  SCRIPT = res.script; renderScriptEditor();
+}
+function renderScriptEditor() {
+  document.getElementById("scriptEditorCard").style.display = "block";
+  document.getElementById("scriptTitle").value = SCRIPT.title || "";
+  document.getElementById("coldOpenText").value = SCRIPT.cold_open.narration || "";
+  if (SCRIPT.thumbnail) { document.getElementById("thumbTop").value = SCRIPT.thumbnail.top_italic || "won't"; document.getElementById("thumbBot").value = SCRIPT.thumbnail.bottom_bold || "KNEEL."; }
+  document.getElementById("chaptersContainer").innerHTML = (SCRIPT.chapters || []).map(function(ch, idx){
+    var tags = (ch.popups || []).map(function(p){ return "<span class=\"tag " + (p.color === "red" ? "red" : (p.color === "teal" ? "teal" : "")) + "\">" + p.display_text + "</span>"; }).join(" ");
+    return "<div class=\"chapter-box\"><div class=\"row\" style=\"margin-bottom:8px;\"><span class=\"tag\">CHAPTER " + ch.number + "</span><input id=\"chTitle_" + idx + "\" value=\"" + ch.title + "\" style=\"flex:1;font-weight:700;\"></div><textarea id=\"chNar_" + idx + "\">" + ch.narration + "</textarea><div class=\"row\" style=\"margin-top:6px;\">" + tags + "</div></div>";
+  }).join("");
+}
+async function saveScriptEdits() {
+  SCRIPT.title = document.getElementById("scriptTitle").value;
+  SCRIPT.cold_open.narration = document.getElementById("coldOpenText").value;
+  SCRIPT.chapters.forEach(function(ch, idx){ ch.title = document.getElementById("chTitle_" + idx).value; ch.narration = document.getElementById("chNar_" + idx).value; });
+  await api("/api/script/save", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(SCRIPT) });
+  switchTab("voice");
+}
+async function downloadKokoro() { var r = await api("/api/voice/download-kokoro", { method: "POST" }); await pollJob(r.job_id, "voiceProgress", "voiceProgressMsg", "voiceProgressBar", loadStatus); }
+async function previewVoice() {
+  var r = await api("/api/voice/preview", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ voice_id: document.getElementById("voiceSelect").value }) });
+  await pollJob(r.job_id, "voiceProgress", "voiceProgressMsg", "voiceProgressBar", function(res){ var a = document.getElementById("previewAudio"); a.src = res.url + "&t=" + Date.now(); a.style.display = "block"; a.play(); });
+}
+async function generateVoiceover() {
+  var r = await api("/api/voice/generate", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ voice_id: document.getElementById("voiceSelect").value }) });
+  await pollJob(r.job_id, "voiceProgress", "voiceProgressMsg", "voiceProgressBar", loadStatus);
+}
+function searchPreset(key) { var p = APP.pd_presets[key]; document.getElementById("iaQuery").value = p.query; document.getElementById("iaType").value = key === "golden_age_comics" ? "texts" : "movies"; searchIA(); }
+async function searchIA() {
+  var res = await api("/api/media/search-ia", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ query: document.getElementById("iaQuery").value, media_type: document.getElementById("iaType").value }) });
+  document.getElementById("iaResults").innerHTML = res.items.map(function(it){ return "<div class=\"media-item\"><div><strong>" + it.title + "</strong><br><small style=\"color:var(--muted)\">" + (it.year || "Public Domain") + "</small></div><button class=\"btn small\" onclick=\"downloadIA('" + it.identifier + "')\">Add</button></div>"; }).join("");
+}
+async function downloadIA(ident) { var r = await api("/api/media/download-ia", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ identifier: ident }) }); await pollJob(r.job_id, "mediaProgress", "mediaProgressMsg", "mediaProgressBar", loadStatus); }
+async function uploadMedia() {
+  var f = document.getElementById("uploadFile").files[0]; if (!f) return alert("Choose a file first.");
+  var fd = new FormData(); fd.append("file", f); fd.append("is_trailer", document.getElementById("isTrailer").checked ? "true" : "false");
+  var res = await api("/api/media/upload", { method: "POST", body: fd }); refreshMediaUI(res.media_items);
+}
+function refreshMediaUI(items) {
+  document.getElementById("mediaList").innerHTML = items.map(function(m){ return "<div class=\"media-item\"><span>" + m.title + " <span class=\"tag " + (m.kind === "video" ? "teal" : "") + "\">" + m.kind + "</span>" + (m.is_trailer ? " <span class=\"tag red\">Trailer</span>" : "") + "</span><small style=\"color:var(--muted)\">" + m.credit + "</small></div>"; }).join("") || "<small style=\"color:var(--muted)\">No media yet — Auto-Edit fills gaps with dark gold-particle motion graphics.</small>";
+  var imgs = items.filter(function(m){ return m.kind === "image"; });
+  document.getElementById("psImageSelect").innerHTML = imgs.map(function(m){ return "<option value=\"" + m.path + "\">" + m.title + "</option>"; }).join("") || "<option value=\"\">No images yet</option>";
+  document.getElementById("thumbHero").innerHTML = "<option value=\"\">None (Black + Text Only)</option>" + imgs.map(function(m){ return "<option value=\"" + m.path + "\">" + m.title + "</option>"; }).join("");
+}
+async function previewPictureStyle() {
+  var p = document.getElementById("psImageSelect").value; if (!p) return alert("Add an image in Step 3 first.");
+  var res = await api("/api/picture-styles/preview", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ style_id: SELECTED_STYLE, image_path: p, caption: document.getElementById("psCaption").value, section_index: parseInt(document.getElementById("psSection").value) }) });
+  document.getElementById("psPreviewBox").innerHTML = "<img src=\"" + res.url + "&t=" + Date.now() + "\">";
+}
+async function addPictureStyle() {
+  var p = document.getElementById("psImageSelect").value; if (!p) return alert("Add an image in Step 3 first.");
+  var res = await api("/api/picture-styles/add", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ style_id: SELECTED_STYLE, image_path: p, caption: document.getElementById("psCaption").value, section_index: parseInt(document.getElementById("psSection").value) }) });
+  refreshInsertsUI(res.picture_inserts);
+}
+function refreshInsertsUI(ins) { document.getElementById("psList").innerHTML = ins.map(function(i){ return "<div class=\"media-item\"><span><span class=\"tag\">" + i.style_id + "</span> " + (i.caption || "") + "</span><small style=\"color:var(--muted)\">Section " + i.section_index + "</small></div>"; }).join("") || "<small style=\"color:var(--muted)\">Auto-Edit also applies Picture Styles automatically to project stills.</small>"; }
+async function startRender() {
+  var r = await api("/api/render/start", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ music_id: document.getElementById("musicSelect").value, burn_captions: document.getElementById("burnCaptions").checked }) });
+  await pollJob(r.job_id, "renderProgress", "renderProgressMsg", "renderProgressBar", function(pkg){
+    document.getElementById("expTitle").value = pkg.title;
+    document.getElementById("expTags").value = (pkg.tags || []).join(", ");
+    document.getElementById("expDesc").value = pkg.description;
+    document.getElementById("exportVideoBox").innerHTML = "<video controls src=\"/api/file?path=" + encodeURIComponent(pkg.video_path) + "&t=" + Date.now() + "\"></video>";
+    switchTab("export");
+  });
+}
+async function makeThumbnail() {
+  var res = await api("/api/thumbnail/generate", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ top_italic: document.getElementById("thumbTop").value, bottom_bold: document.getElementById("thumbBot").value, hero_image_path: document.getElementById("thumbHero").value || null, show_arrow: document.getElementById("thumbArrow").checked }) });
+  document.getElementById("thumbPreview").innerHTML = "<img src=\"" + res.url + "\">";
+}
+async function saveSettings() {
+  await api("/api/settings", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ gemini_api_key: document.getElementById("setGeminiKey").value, channel_name: document.getElementById("setChannel").value }) });
+  alert("Settings saved!"); loadStatus();
+}
+loadStatus();
+</script>
+</body>
+</html>
